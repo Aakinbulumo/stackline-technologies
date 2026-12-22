@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="stackline-logo-3-title">
+  <title id="stackline-logo-3-title">Stackline Technologies — light-mode dark-ink S monogram</title>
+  <defs>
+    <radialGradient id="sl3-bg" cx="0.3" cy="0.18" r="0.95">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#f5f3ee"/>
+      <stop offset="1" stop-color="#e9e6de"/>
+    </radialGradient>
+    <linearGradient id="sl3-ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#15181e"/>
+      <stop offset="1" stop-color="#0a0c10"/>
+    </linearGradient>
+    <linearGradient id="sl3-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a6bff"/>
+      <stop offset="1" stop-color="#2444e8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Warm light tile filling the full square -->
+  <rect width="512" height="512" fill="url(#sl3-bg)"/>
+  <circle cx="256" cy="256" r="230" fill="none" stroke="#0c0d10" stroke-opacity="0.08" stroke-width="2"/>
+
+  <!-- Geometric S drawn as one continuous stroke with rounded terminals -->
+  <path d="M 306.8 158.4 A 62 62 0 1 0 256 256 A 62 62 0 1 1 205.2 353.6"
+        fill="none" stroke="url(#sl3-ink)" stroke-width="46" stroke-linecap="round"/>
+  <!-- Restrained accent terminal -->
+  <circle cx="205.2" cy="353.6" r="23" fill="url(#sl3-accent)"/>
+</svg>

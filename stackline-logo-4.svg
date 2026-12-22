@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="stackline-logo-4-title">
+  <title id="stackline-logo-4-title">Stackline Technologies — split-grid ST emblem</title>
+  <defs>
+    <radialGradient id="sl4-bg" cx="0.26" cy="0.14" r="0.95">
+      <stop offset="0" stop-color="#1b2436"/>
+      <stop offset="0.52" stop-color="#0c1018"/>
+      <stop offset="1" stop-color="#07090e"/>
+    </radialGradient>
+    <linearGradient id="sl4-mark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d6dbe8"/>
+    </linearGradient>
+    <linearGradient id="sl4-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7b97ff"/>
+      <stop offset="1" stop-color="#3a5cff"/>
+    </linearGradient>
+    <clipPath id="sl4-clip">
+      <circle cx="256" cy="256" r="232"/>
+    </clipPath>
+  </defs>
+
+  <!-- Obsidian tile with a hairline blueprint grid -->
+  <rect width="512" height="512" fill="url(#sl4-bg)"/>
+  <g clip-path="url(#sl4-clip)" stroke="#a9beff" stroke-opacity="0.085" stroke-width="1.5">
+    <line x1="128" y1="0" x2="128" y2="512"/>
+    <line x1="192" y1="0" x2="192" y2="512"/>
+    <line x1="256" y1="0" x2="256" y2="512"/>
+    <line x1="320" y1="0" x2="320" y2="512"/>
+    <line x1="384" y1="0" x2="384" y2="512"/>
+    <line x1="0" y1="128" x2="512" y2="128"/>
+    <line x1="0" y1="192" x2="512" y2="192"/>
+    <line x1="0" y1="256" x2="512" y2="256"/>
+    <line x1="0" y1="320" x2="512" y2="320"/>
+    <line x1="0" y1="384" x2="512" y2="384"/>
+  </g>
+  <circle cx="256" cy="256" r="230" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="2"/>
+
+  <!-- S — left column of the split grid -->
+  <g fill="url(#sl4-mark)">
+    <rect x="138" y="142" width="108" height="40" rx="12"/>
+    <rect x="138" y="236" width="108" height="40" rx="12"/>
+    <rect x="138" y="330" width="108" height="40" rx="12"/>
+    <rect x="138" y="162" width="40" height="94" rx="12"/>
+    <rect x="206" y="256" width="40" height="94" rx="12"/>
+  </g>
+
+  <!-- T — right column of the split grid, stem split into two accent-keyed parts -->
+  <g>
+    <rect x="266" y="142" width="108" height="40" rx="12" fill="url(#sl4-mark)"/>
+    <rect x="300" y="142" width="40" height="102" rx="12" fill="url(#sl4-accent)"/>
+    <rect x="300" y="268" width="40" height="102" rx="12" fill="url(#sl4-accent)"/>
+  </g>
+  <circle cx="320" cy="256" r="7" fill="#a9beff"/>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="stackline-logo-2-title">
+  <title id="stackline-logo-2-title">Stackline Technologies — architectural stacked lines with a subtle accent glow</title>
+  <defs>
+    <radialGradient id="sl2-bg" cx="0.5" cy="0.36" r="0.86">
+      <stop offset="0" stop-color="#131d30"/>
+      <stop offset="0.58" stop-color="#0a0f18"/>
+      <stop offset="1" stop-color="#06080d"/>
+    </radialGradient>
+    <radialGradient id="sl2-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3f66ff" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#3f66ff" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#3f66ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sl2-accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4a6dff"/>
+      <stop offset="0.5" stop-color="#9ab2ff"/>
+      <stop offset="1" stop-color="#4a6dff"/>
+    </linearGradient>
+    <filter id="sl2-blur" x="-60%" y="-260%" width="220%" height="620%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <!-- Deep midnight tile -->
+  <rect width="512" height="512" fill="url(#sl2-bg)"/>
+  <circle cx="256" cy="256" r="228" fill="none" stroke="#cfe0ff" stroke-opacity="0.1" stroke-width="2"/>
+
+  <!-- Soft accent glow behind the highlighted layer -->
+  <circle cx="256" cy="256" r="196" fill="url(#sl2-glow)"/>
+
+  <!-- Architectural guide rails with registration ticks -->
+  <g stroke="#cfe0ff" stroke-opacity="0.16" stroke-width="2">
+    <line x1="112" y1="160" x2="112" y2="352"/>
+    <line x1="400" y1="160" x2="400" y2="352"/>
+    <line x1="112" y1="176" x2="124" y2="176"/>
+    <line x1="112" y1="256" x2="124" y2="256"/>
+    <line x1="112" y1="336" x2="124" y2="336"/>
+    <line x1="388" y1="176" x2="400" y2="176"/>
+    <line x1="388" y1="256" x2="400" y2="256"/>
+    <line x1="388" y1="336" x2="400" y2="336"/>
+  </g>
+
+  <!-- Precision stepped stack: five slabs, widest at the top -->
+  <g>
+    <rect x="128" y="169" width="256" height="14" rx="7" fill="#eef3ff" fill-opacity="0.94"/>
+    <rect x="152" y="209" width="208" height="14" rx="7" fill="#eef3ff" fill-opacity="0.78"/>
+    <rect x="176" y="242" width="160" height="28" rx="14" fill="#7090ff" fill-opacity="0.8" filter="url(#sl2-blur)"/>
+    <rect x="176" y="242" width="160" height="28" rx="14" fill="url(#sl2-accent)"/>
+    <rect x="200" y="289" width="112" height="14" rx="7" fill="#eef3ff" fill-opacity="0.52"/>
+    <rect x="224" y="329" width="64" height="14" rx="7" fill="#eef3ff" fill-opacity="0.34"/>
+    <rect x="168" y="370" width="176" height="2" rx="1" fill="#eef3ff" fill-opacity="0.18"/>
+  </g>
+</svg>

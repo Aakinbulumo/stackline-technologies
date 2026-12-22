@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="stackline-logo-1-title">
+  <title id="stackline-logo-1-title">Stackline Technologies — stacked-bars S monogram</title>
+  <defs>
+    <radialGradient id="sl1-bg" cx="0.28" cy="0.16" r="0.95">
+      <stop offset="0" stop-color="#1e2637"/>
+      <stop offset="0.52" stop-color="#0e121a"/>
+      <stop offset="1" stop-color="#07090d"/>
+    </radialGradient>
+    <linearGradient id="sl1-mark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d4d9e6"/>
+    </linearGradient>
+    <linearGradient id="sl1-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7090ff"/>
+      <stop offset="1" stop-color="#3658ff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep slate / obsidian tile filling the full square -->
+  <rect width="512" height="512" fill="url(#sl1-bg)"/>
+  <circle cx="256" cy="256" r="231" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="2"/>
+
+  <!-- Stacked-bars S: three bars + two offset legs, joined into one geometric monogram -->
+  <g>
+    <rect x="151" y="128" width="210" height="44" rx="22" fill="url(#sl1-mark)"/>
+    <rect x="151" y="234" width="210" height="44" rx="22" fill="url(#sl1-mark)"/>
+    <rect x="151" y="340" width="210" height="44" rx="22" fill="url(#sl1-mark)"/>
+    <rect x="151" y="150" width="44" height="106" rx="22" fill="url(#sl1-mark)"/>
+    <rect x="317" y="256" width="44" height="106" rx="22" fill="url(#sl1-accent)"/>
+  </g>
+  <circle cx="392" cy="366" r="15" fill="url(#sl1-accent)"/>
+</svg>
