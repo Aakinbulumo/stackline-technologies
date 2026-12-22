@@ -1,0 +1,24 @@
+name: Publish signature logo
+on:
+  push:
+    branches: [main]
+    paths: ['.github/signature-logo.png.b64']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode PNG and commit
+        run: |
+          mkdir -p assets
+          base64 -d .github/signature-logo.png.b64 > assets/signature-logo.png
+          sha256sum assets/signature-logo.png
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/signature-logo.png
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish email signature logo PNG"
+          git push
