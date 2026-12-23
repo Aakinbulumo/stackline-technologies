@@ -4466,3 +4466,153 @@ p {
   }
 }
 
+/* ---------- Demo reel (vertical promo video) ---------- */
+.demo-reel {
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+}
+
+.demo-copy h2 {
+  margin-bottom: 20px;
+  font-size: clamp(2.05rem, 1.4rem + 2.35vw, 3.3rem);
+  font-weight: 600;
+  letter-spacing: -0.043em;
+  line-height: 1.04;
+}
+
+.demo-points {
+  display: grid;
+  gap: 10px;
+  margin: 26px 0 30px;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.demo-points li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.demo-points .icon {
+  flex: none;
+  color: var(--accent);
+}
+
+.demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.demo-note {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.demo-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.demo-phone {
+  position: relative;
+  width: min(100%, 340px);
+  aspect-ratio: 9 / 16;
+  padding: 8px;
+  border-radius: 38px;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px rgba(12, 13, 16, 0.12), var(--shadow-lg);
+}
+
+.demo-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 30px;
+  background: #000;
+}
+
+.demo-cap {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(100%, 340px);
+  margin-top: 16px;
+}
+
+.demo-cap strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.demo-cap span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.demo-cap .tag-demo {
+  display: inline-flex;
+  flex: none;
+  margin-top: 2px;
+  border: 1px solid var(--line-strong);
+  color: var(--muted);
+  font-size: 10.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 860px) {
+  .demo-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .demo-stage {
+    order: -1;
+  }
+
+  .demo-phone,
+  .demo-cap {
+    width: min(100%, 320px);
+  }
+}
+
+@media (max-width: 520px) {
+  .demo-phone,
+  .demo-cap {
+    width: min(100%, 290px);
+  }
+
+  .demo-actions .btn {
+    width: 100%;
+  }
+}
+
+.demo-page-title {
+  margin-bottom: 20px;
+  font-size: clamp(2.05rem, 1.4rem + 2.35vw, 3.3rem);
+  font-weight: 600;
+  letter-spacing: -0.043em;
+  line-height: 1.04;
+}
+
+.demo-note a {
+  color: var(--accent-ink);
+}
