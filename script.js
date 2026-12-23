@@ -8,6 +8,15 @@
   "use strict";
 
   var CONTACT_EMAIL = "stacklinetechnologies.ga@gmail.com";
+  /* Stripe payment links at the CURRENT prices. While one is empty, that plan's button opens the
+     request form, so nobody can be charged an old price. */
+  var PAYMENT_LINKS = {
+    starter: "", /* $299 one time */
+    growth: "", /* $899 a month */
+    scale: "" /* $1,799 a month */
+  };
+  /* Optional public booking page (e.g. a Google Calendar appointment page). Empty = built-in time picker. */
+  var BOOKING_URL = "";
   var root = document.documentElement;
 
   /* Tell CSS that JS is available (reveal animations only apply with .js) */
@@ -119,24 +128,27 @@
 
   var INTENTS = {
     sample: {
-      title: "Request a free sample",
-      desc: "Tell us a little about your business and we\u2019ll reply within one business day with a free sample concept \u2014 no pressure, no jargon."
+      title: "Ask for a free sample",
+      desc: "Tell us about your business. We\u2019ll reply within one business day.",
+      lead: "Send us this email and we\u2019ll reply within one business day about your free sample."
     },
-    quote: {
-      title: "Get a fixed-scope quote",
-      desc: "Share a little about your business and what you\u2019re trying to fix. We\u2019ll reply within one business day with a clear scope and a set price."
+    buy: {
+      title: "Get started",
+      desc: "Tell us where to reach you. We\u2019ll reply within one business day with a secure payment link and next steps.",
+      lead: "Send us this email. We\u2019ll reply within one business day with a secure payment link. You haven\u2019t been charged."
     },
     call: {
-      title: "Book a 30-minute call",
-      desc: "Leave your details and we\u2019ll reply within one business day with a few times that work. The call is free, and you\u2019ll leave with at least one idea you can use."
+      title: "Book a free call",
+      desc: "Pick a day and time for a free 30-minute call.",
+      lead: "Send us this email to ask for your time. We\u2019ll confirm it by email within one business day."
     }
   };
 
   var SERVICE_LABELS = {
-    video: "AI promo video & creative",
-    it: "IT systems & automation",
-    both: "Both \u2014 creative + automation",
-    unsure: "Not sure yet \u2014 help me choose"
+    video: "Promo videos",
+    it: "IT help",
+    both: "Both",
+    unsure: "Not sure yet"
   };
 
   var state = {
@@ -146,6 +158,33 @@
     lastFocused: null,
     submitted: false
   };
+
+  /* ----- Call time picker: weekdays from tomorrow, half-hour steps, Eastern time ----- */
+  var timePick = $("#time-pick");
+  var dateField = $("#rf-date");
+  var timeField = $("#rf-time");
+
+  function isoDay(offset) {
+    var d = new Date();
+    d.setDate(d.getDate() + offset);
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+
+  if (timeField) {
+    for (var m = 9 * 60; m <= 19 * 60; m += 30) {
+      var hour = Math.floor(m / 60);
+      var label = (hour % 12 || 12) + ":" + (m % 60 ? "30" : "00") + (hour < 12 ? " AM" : " PM");
+      var opt = document.createElement("option");
+      opt.value = label;
+      opt.textContent = label;
+      timeField.appendChild(opt);
+    }
+  }
+
+  function readableDate(value) {
+    var p = value.split("-");
+    return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+  }
 
   function showFormView() {
     if (!formView || !successView) return;
@@ -169,7 +208,7 @@
   }
 
   function resetCopyFeedback() {
-    if (copyLabel) copyLabel.textContent = "Copy details instead";
+    if (copyLabel) copyLabel.textContent = "Copy the details";
     if (copyStatus) copyStatus.textContent = "";
   }
 
@@ -231,6 +270,14 @@
     }
     state.plan = plan || "";
 
+    if (timePick) {
+      timePick.hidden = state.intent !== "call";
+      if (dateField) {
+        dateField.min = isoDay(1);
+        dateField.max = isoDay(60);
+      }
+    }
+
     showFormView();
     modal.hidden = false;
     document.body.classList.add("modal-open");
@@ -275,6 +322,12 @@
       if (!trigger) return;
       event.preventDefault();
       setMenu(false);
+      var direct = PAYMENT_LINKS[trigger.getAttribute("data-pay")] ||
+        (trigger.getAttribute("data-intent") === "call" ? BOOKING_URL : "");
+      if (direct) {
+        window.open(direct, "_blank", "noopener");
+        return;
+      }
       openModal(trigger);
     });
 
@@ -350,8 +403,17 @@
       return "";
     },
     service: function (value) {
-      if (!value || !SERVICE_LABELS[value]) return "Choose the service you\u2019re interested in.";
+      if (!value || !SERVICE_LABELS[value]) return "Please choose one.";
       return "";
+    },
+    date: function (value) {
+      if (state.intent !== "call") return "";
+      if (!value) return "Please pick a day.";
+      if (value < isoDay(1) || value > isoDay(60)) return "Pick a day in the next 60 days, starting tomorrow.";
+      return "";
+    },
+    time: function (value) {
+      return state.intent === "call" && !value ? "Please pick a time." : "";
     }
   };
 
@@ -407,7 +469,7 @@
     form.addEventListener("submit", function (event) {
       event.preventDefault();
 
-      var fields = ["name", "email", "business", "service"].map(function (name) {
+      var fields = ["name", "email", "business", "service", "date", "time"].map(function (name) {
         return form.elements[name];
       });
 
@@ -429,6 +491,7 @@
         business: form.elements.business.value.trim(),
         service: form.elements.service.value,
         plan: state.plan,
+        when: state.intent === "call" ? readableDate(form.elements.date.value) + " at " + form.elements.time.value + " Eastern" : "",
         message: form.elements.message.value.trim()
       };
 
@@ -442,6 +505,7 @@
         ["Business", data.business],
         ["Service", SERVICE_LABELS[data.service] || data.service]
       ];
+      if (data.when) rows.unshift(["Call time", data.when]);
       if (data.plan) rows.push(["Plan", data.plan]);
       if (data.message) rows.push(["Message", data.message]);
 
@@ -466,30 +530,19 @@
         successName.textContent = firstName ? ", " + firstName : "";
       }
 
-      if (successLead) {
-        if (state.intent === "call") {
-          successLead.textContent =
-            "Your request is packed and ready. Open the pre-filled email draft and hit send \u2014 we\u2019ll reply within one business day with a few times that work for a 30-minute call.";
-        } else if (state.intent === "quote") {
-          successLead.textContent =
-            "Your request is packed and ready. Open the pre-filled email draft and hit send \u2014 we\u2019ll reply within one business day with a clear scope and a fixed price.";
-        } else {
-          successLead.textContent =
-            "Your request is packed and ready. Open the pre-filled email draft and hit send \u2014 we\u2019ll reply within one business day with your free sample concept.";
-        }
-      }
+      if (successLead) successLead.textContent = INTENTS[state.intent].lead;
 
       /* Pre-filled mailto fallback */
-      var subject = "Stackline request \u2014 " + data.business + " (" + (SERVICE_LABELS[data.service] || "Project") + ")";
+      var subject = (data.when ? "Call request: " : "Stackline request: ") + data.business;
       var bodyLines = [
         "Hi Stackline team,",
         "",
-        "I\u2019d like to talk about " + (data.name ? data.name : "my business") + ".",
+        data.when ? "I\u2019d like a free 30-minute call on " + data.when + "." : "I\u2019d like to know more about working with you.",
         "",
         "Name: " + data.name,
         "Email: " + data.email,
         "Business name & type: " + data.business,
-        "Service of interest: " + (SERVICE_LABELS[data.service] || data.service)
+        "What I need: " + (SERVICE_LABELS[data.service] || data.service)
       ];
       if (data.plan) bodyLines.push("Plan: " + data.plan);
       bodyLines.push("", "Message:", data.message || "(no message)");
@@ -503,6 +556,13 @@
           encodeURIComponent(subject) +
           "&body=" +
           encodeURIComponent(bodyLines.join("\r\n"));
+      }
+
+      var gmailLink = $("#gmail-link");
+      if (gmailLink) {
+        gmailLink.href =
+          "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(CONTACT_EMAIL) +
+          "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyLines.join("\r\n"));
       }
 
       resetCopyFeedback();
@@ -575,11 +635,11 @@
           if (copyLabel) copyLabel.textContent = "Details copied";
           if (copyStatus) copyStatus.textContent = "Copied \u2014 paste them into any email to " + CONTACT_EMAIL + ".";
         } else {
-          if (copyLabel) copyLabel.textContent = "Copy details instead";
+          if (copyLabel) copyLabel.textContent = "Copy the details";
           if (copyStatus) copyStatus.textContent = "Couldn\u2019t copy automatically. Select the details above, or use the email draft button.";
         }
         copyTimer = window.setTimeout(function () {
-          if (copyLabel) copyLabel.textContent = "Copy details instead";
+          if (copyLabel) copyLabel.textContent = "Copy the details";
         }, 3200);
       });
     });
@@ -641,7 +701,7 @@
      Scroll-spy for the primary + mobile nav
      ------------------------------------------------------------------ */
   var navLinks = $$("[data-nav-link]");
-  var spySections = ["services", "work", "pricing", "process", "faq", "contact"]
+  var spySections = ["services", "demo", "pricing", "process", "faq", "contact"]
     .map(function (id) {
       return document.getElementById(id);
     })
