@@ -8,13 +8,6 @@
   "use strict";
 
   var CONTACT_EMAIL = "stacklinetechnologies.ga@gmail.com";
-  /* Stripe payment links at the CURRENT prices. While one is empty, that plan's button opens the
-     request form, so nobody can be charged an old price. */
-  var PAYMENT_LINKS = {
-    starter: "", /* $299 one time */
-    growth: "", /* $899 a month */
-    scale: "" /* $1,799 a month */
-  };
   /* Optional public booking page (e.g. a Google Calendar appointment page). Empty = built-in time picker. */
   var BOOKING_URL = "";
   var root = document.documentElement;
@@ -131,11 +124,6 @@
       title: "Ask for a free sample",
       desc: "Tell us about your business. We\u2019ll reply within one business day.",
       lead: "Send us this email and we\u2019ll reply within one business day about your free sample."
-    },
-    buy: {
-      title: "Get started",
-      desc: "Tell us where to reach you. We\u2019ll reply within one business day with a secure payment link and next steps.",
-      lead: "Send us this email. We\u2019ll reply within one business day with a secure payment link. You haven\u2019t been charged."
     },
     call: {
       title: "Book a free call",
@@ -322,8 +310,7 @@
       if (!trigger) return;
       event.preventDefault();
       setMenu(false);
-      var direct = PAYMENT_LINKS[trigger.getAttribute("data-pay")] ||
-        (trigger.getAttribute("data-intent") === "call" ? BOOKING_URL : "");
+      var direct = trigger.getAttribute("data-intent") === "call" ? BOOKING_URL : "";
       if (direct) {
         window.open(direct, "_blank", "noopener");
         return;
