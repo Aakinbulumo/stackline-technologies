@@ -475,6 +475,8 @@
       var data = {
         name: form.elements.name.value.trim(),
         email: form.elements.email.value.trim(),
+        phone: form.elements.phone ? form.elements.phone.value.trim() : "",
+        smsConsent: !!(form.elements.smsConsent && form.elements.smsConsent.checked),
         business: form.elements.business.value.trim(),
         service: form.elements.service.value,
         plan: state.plan,
@@ -493,7 +495,9 @@
         ["Service", SERVICE_LABELS[data.service] || data.service]
       ];
       if (data.when) rows.unshift(["Call time", data.when]);
-      if (data.plan) rows.push(["Plan", data.plan]);
+      if (data.phone) rows.push(["Phone", data.phone]);
+      if (data.smsConsent) rows.push(["SMS updates", "Opted in to SMS follow-ups from Stackline Technologies"]);
+            if (data.plan) rows.push(["Plan", data.plan]);
       if (data.message) rows.push(["Message", data.message]);
 
       if (successSummary) {
@@ -531,7 +535,9 @@
         "Business name & type: " + data.business,
         "What I need: " + (SERVICE_LABELS[data.service] || data.service)
       ];
-      if (data.plan) bodyLines.push("Plan: " + data.plan);
+      if (data.phone) bodyLines.push("Phone: " + data.phone);
+      if (data.smsConsent) bodyLines.push("SMS consent: Yes, I agree to receive SMS text messages from Stackline Technologies.");
+            if (data.plan) bodyLines.push("Plan: " + data.plan);
       bodyLines.push("", "Message:", data.message || "(no message)");
       bodyLines.push("", "Thanks!");
 

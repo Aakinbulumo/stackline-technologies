@@ -445,12 +445,15 @@
               <li><button class="footer-link" type="button" data-open-modal data-intent="call" data-service="unsure">Book a free call</button></li>
               <li><span class="footer-static">Atlanta / Alpharetta, GA</span></li>
               <li><span class="footer-static">Remote across the US</span></li>
+              <li><a href="/privacy">Privacy Policy</a></li>
+              <li><a href="/terms">Terms &amp; Conditions</a></li>
             </ul>
           </div>
         </div>
 
         <div class="footer-bottom">
           <p>© <span id="year">2026</span> Stackline Technologies. All rights reserved.</p>
+          <p class="footer-legal"><a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms &amp; Conditions</a></p>
           <p class="footer-tag">Promo videos and IT help for local businesses.</p>
           <a class="back-top" href="#top">Back to top <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
         </div>
@@ -531,8 +534,20 @@
           </fieldset>
 
           <div class="field">
+            <label for="rf-phone">Phone number <span class="optional">Optional</span></label>
+            <input id="rf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(470) 555-0199">
+          </div>
+
+          <div class="field">
             <label for="rf-message">Message <span class="optional">Optional</span></label>
             <textarea id="rf-message" name="message" rows="3" maxlength="800" placeholder="Anything you want us to know"></textarea>
+          </div>
+
+          <div class="field field-checkbox">
+            <label class="checkbox-label" for="rf-sms-consent">
+              <input id="rf-sms-consent" name="smsConsent" type="checkbox">
+              <span>I agree to receive SMS text messages from Stackline Technologies for customer support, project scheduling, and service updates. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. View our <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and <a href="/terms" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>.</span>
+            </label>
           </div>
 
           <button class="btn btn-primary btn-lg btn-block" type="submit">
